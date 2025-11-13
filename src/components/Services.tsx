@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import {
   FiLayers,
@@ -73,7 +72,7 @@ const services: Service[] = [
   }
 ];
 
-const ServiceCard = ({ service, index }: { service: Service; index: number }) => {
+const ServiceCard = ({ service }: { service: Service }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.5 });
   const Icon = service.icon;
@@ -177,8 +176,8 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
 const Services = () => {
   return (
     <div id="services">
-      {services.map((service, index) => (
-        <ServiceCard key={service.id} service={service} index={index} />
+      {services.map((service) => (
+        <ServiceCard key={service.id} service={service} />
       ))}
     </div>
   );
